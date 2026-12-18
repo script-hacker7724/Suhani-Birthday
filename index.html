@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Suhani</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;overflow:hidden;
+ display:flex;align-items:center;justify-content:center;
+ font-family:Georgia,serif;color:white;text-align:center;
+ background:radial-gradient(circle,#49213c,#100b16 75%);
+}
+.card{
+ width:88%;max-width:420px;padding:35px 22px;
+ border:1px solid #e7a2c4;border-radius:22px;
+ background:linear-gradient(145deg,#281522,#100d18);
+ box-shadow:0 0 35px #e77eae55;
+}
+.rose{font-size:48px}
+h1{color:#ffb6d5;font-size:34px;margin:15px 0}
+h2{color:#f7c7dc;font-weight:normal}
+p{line-height:1.8;color:#f8e8ef}
+button{
+ border:0;border-radius:30px;padding:14px 25px;
+ background:linear-gradient(90deg,#e77eae,#f5c1d8);
+ color:#321329;font-size:16px;font-weight:bold;
+ margin-top:15px;
+}
+#message{display:none}
+.petal{
+ position:fixed;top:-35px;z-index:5;
+ animation:fall linear forwards;pointer-events:none;
+}
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(650deg);opacity:.1}
+}
+</style>
+</head>
+<body>
+<div class="card">
+ <div class="rose">🌹</div>
+ <div id="cover">
+  <h2>A Special Surprise For</h2>
+  <h1>Miss Suhani Jamre</h1>
+  <p>A little surprise is waiting for you...</p>
+  <button onclick="openCard()">OPEN YOUR SURPRISE 💌</button>
+ </div>
+ <div id="message">
+  <h1>Happy Birthday! 🎂</h1>
+  <h2>Dear Suhani ❤️</h2>
+  <p>
+   May your special day be filled with happiness,
+   beautiful memories and endless smiles.<br>
+   May every dream bring you closer to success
+   and every moment give you a reason to smile.
+  </p>
+  <div class="rose">🌹✨🌹</div>
+  <p>With Best Wishes,<br>
+  <strong style="color:#ffb6d5">Er. Jagdish Gore</strong></p>
+ </div>
+</div>
+<script>
+function openCard(){
+ document.getElementById("cover").style.display="none";
+ document.getElementById("message").style.display="block";
+ for(let i=0;i<65;i++){
+  setTimeout(()=>{
+   let p=document.createElement("div");
+   p.className="petal";
+   p.textContent=["🌹","🌸","🌺","💗"][Math.floor(Math.random()*4)];
+   p.style.left=Math.random()*100+"vw";
+   p.style.fontSize=(16+Math.random()*20)+"px";
+   p.style.animationDuration=(4+Math.random()*5)+"s";
+   document.body.appendChild(p);
+   setTimeout(()=>p.remove(),9500);
+  },i*90);
+ }
+}
+</script>
+</body>
+</html>
